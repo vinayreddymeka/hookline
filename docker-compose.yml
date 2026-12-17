@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_DB: hookline
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Postgres 18 images keep their data one folder higher than older ones
+      - postgres-data:/var/lib/postgresql
+
+volumes:
+  postgres-data:

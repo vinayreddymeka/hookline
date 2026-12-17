@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: ingest-service
+  config:
+    # The same .env file Docker Compose reads, found from the repo root or from this module
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/hookline
+    username: postgres
+    password: ${POSTGRES_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Liquibase owns the schema. Hibernate only checks that the entities match it.
+      ddl-auto: validate
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  address: 127.0.0.1
